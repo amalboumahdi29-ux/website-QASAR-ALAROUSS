@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fr" class="no-js">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Avis clients — Qasar AlAROUSS</title>
+  <meta name="description" content="Avis et notes de nos clientes sur les caftans de mariée et djellabas Qasar AlAROUSS. Partagez à votre tour votre expérience." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@300;400;500;600&family=Amiri:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Qasar AlAROUSS">
+      <span class="brand__ar" lang="ar" dir="rtl">قصر العروس</span>
+      <span class="brand__lat">Qasar AlAROUSS</span>
+    </a>
+    <button class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav class="nav" aria-label="Navigation principale"></nav>
+  </header>
+
+  <section class="page-banner">
+    <div class="wrap">
+      <p class="eyebrow" style="justify-content:center" data-fr="Avis clients" data-ar="آراء العميلات">Avis clients</p>
+      <h1 data-fr="Ce qu'elles en disent" data-ar="ماذا يقلن عنّا">Ce qu'elles en disent</h1>
+
+      <div class="rating-strip reveal center" style="justify-content:center;margin:1.8rem auto 0;max-width:38rem">
+        <span class="rating-strip__num" data-rating-num>4,8</span>
+        <span class="rating-strip__meta">
+          <span data-rating-stars="stars--lg"></span>
+          <span class="rating-strip__count" data-rating-count>Basé sur 10 avis</span>
+        </span>
+      </div>
+      <div class="rating-strip__actions center" style="justify-content:center;margin-top:1.4rem">
+        <a class="btn btn--ghost" href="#" data-google-review target="_blank" rel="noopener"
+           data-fr="Noter sur Google" data-ar="قيّمينا على غوغل">
+          Noter sur Google
+          <svg class="ext-link-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 5H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-3M12 3h5v5M8.5 11.5 17 3"/></svg>
+        </a>
+        <a class="btn btn--gold" href="#write" data-fr="Écrire un avis" data-ar="اكتبي تقييمك">Écrire un avis</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <div id="reviewsGrid" class="reviews-grid"></div>
+  </section>
+
+  <section class="section dark" id="write">
+    <div class="wrap split">
+      <div class="intro__text reveal">
+        <p class="eyebrow" data-fr="Votre avis compte" data-ar="رأيكِ يهمّنا">Votre avis compte</p>
+        <h2 data-fr="Partagez votre expérience" data-ar="شاركينا تجربتكِ">Partagez votre expérience</h2>
+        <p data-fr="Votre caftan, votre djellaba, votre essayage — dites-nous comment ça s'est passé. Votre avis apparaît immédiatement ici, avec la mention « en attente de vérification » jusqu'à ce que notre équipe le confirme."
+           data-ar="قفطانكِ، جلابتكِ، جلسة القياس — أخبرينا كيف سارت التجربة. يظهر تقييمكِ فورًا هنا، بعلامة «قيد المراجعة» إلى أن يؤكّده فريقنا.">Votre caftan, votre djellaba, votre essayage — dites-nous comment ça s'est passé. Votre avis apparaît immédiatement ici, avec la mention « en attente de vérification » jusqu'à ce que notre équipe le confirme.</p>
+      </div>
+
+      <form class="review-form-wrap reveal" id="reviewForm" novalidate>
+        <div class="field" style="margin-bottom:1.2rem">
+          <label data-fr="Votre note" data-ar="تقييمكِ">Votre note</label>
+          <div class="star-picker" data-value="0" role="radiogroup" aria-label="Votre note">
+            <button type="button" class="star-picker__btn" role="radio" aria-checked="false" aria-label="1 étoile"><svg viewBox="0 0 20 20" class="star" aria-hidden="true"><path d="M10 1.6l2.36 4.79 5.29.77-3.83 3.73.9 5.27L10 13.7l-4.72 2.48.9-5.27L2.35 7.16l5.29-.77L10 1.6Z"/></svg></button>
+            <button type="button" class="star-picker__btn" role="radio" aria-checked="false" aria-label="2 étoiles"><svg viewBox="0 0 20 20" class="star" aria-hidden="true"><path d="M10 1.6l2.36 4.79 5.29.77-3.83 3.73.9 5.27L10 13.7l-4.72 2.48.9-5.27L2.35 7.16l5.29-.77L10 1.6Z"/></svg></button>
+            <button type="button" class="star-picker__btn" role="radio" aria-checked="false" aria-label="3 étoiles"><svg viewBox="0 0 20 20" class="star" aria-hidden="true"><path d="M10 1.6l2.36 4.79 5.29.77-3.83 3.73.9 5.27L10 13.7l-4.72 2.48.9-5.27L2.35 7.16l5.29-.77L10 1.6Z"/></svg></button>
+            <button type="button" class="star-picker__btn" role="radio" aria-checked="false" aria-label="4 étoiles"><svg viewBox="0 0 20 20" class="star" aria-hidden="true"><path d="M10 1.6l2.36 4.79 5.29.77-3.83 3.73.9 5.27L10 13.7l-4.72 2.48.9-5.27L2.35 7.16l5.29-.77L10 1.6Z"/></svg></button>
+            <button type="button" class="star-picker__btn" role="radio" aria-checked="false" aria-label="5 étoiles"><svg viewBox="0 0 20 20" class="star" aria-hidden="true"><path d="M10 1.6l2.36 4.79 5.29.77-3.83 3.73.9 5.27L10 13.7l-4.72 2.48.9-5.27L2.35 7.16l5.29-.77L10 1.6Z"/></svg></button>
+          </div>
+        </div>
+        <div class="form" style="grid-template-columns:1fr 1fr">
+          <div class="field">
+            <label for="revName" data-fr="Votre prénom" data-ar="اسمكِ">Votre prénom</label>
+            <input id="revName" name="name" type="text" autocomplete="given-name" required />
+          </div>
+          <div class="field">
+            <label for="revCity" data-fr="Ville" data-ar="المدينة">Ville</label>
+            <input id="revCity" name="city" type="text" autocomplete="address-level2" />
+          </div>
+          <div class="field field--wide">
+            <label for="revText" data-fr="Votre avis" data-ar="تقييمكِ">Votre avis</label>
+            <textarea id="revText" name="text" rows="4"
+              data-fr-ph="La pièce, l'accompagnement, la broderie…" data-ar-ph="القطعة، المرافقة، الطرز…"
+              placeholder="La pièce, l'accompagnement, la broderie…" required></textarea>
+          </div>
+          <button class="btn btn--gold" type="submit" data-fr="Publier mon avis" data-ar="نشر تقييمي">Publier mon avis</button>
+        </div>
+        <p id="reviewSuccess" hidden data-fr="Merci ! Votre avis a été publié et apparaît ci-dessus." data-ar="شكرًا لكِ! تم نشر تقييمكِ ويظهر أعلاه.">Merci ! Votre avis a été publié et apparaît ci-dessus.</p>
+      </form>
+    </div>
+  </section>
+
+  <footer class="site-footer"></footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/site.js"></script>
+</body>
+</html>

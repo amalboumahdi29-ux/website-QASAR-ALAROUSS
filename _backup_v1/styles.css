@@ -1,0 +1,312 @@
+/* ============================================================
+   Qasar AlAROUSS — boutique de caftans & djellabas brodés
+   Identité « atelier à la lueur de la bougie » :
+   velours noir, fil d'or sqalli, accents grenat & émeraude.
+   Bilingue FR / AR (RTL).
+   ============================================================ */
+
+:root {
+  --velvet:    #17100F;
+  --velvet-2:  #0F0A09;
+  --panel:     #211513;
+  --gold:      #C9A04E;
+  --gold-lite: #E7C97A;
+  --garnet:    #6E1622;
+  --emerald:   #0E4D3C;
+  --ivory:     #F2E7D5;
+  --muted:     #B9A98F;
+  --line:      rgba(201, 160, 78, .22);
+  --line-soft: rgba(201, 160, 78, .12);
+
+  --ff-display: "Italiana", Georgia, serif;
+  --ff-body:    "Jost", system-ui, sans-serif;
+  --ff-ar:      "Amiri", serif;
+
+  --maxw: 1180px;
+  --pad: clamp(1.25rem, 5vw, 5rem);
+}
+
+/* En arabe, l'Amiri porte toute la page */
+html[lang="ar"] { --ff-display: "Amiri", serif; --ff-body: "Amiri", serif; }
+html[lang="ar"] body { font-weight: 400; line-height: 1.9; }
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--velvet);
+  color: var(--ivory);
+  font-family: var(--ff-body);
+  font-weight: 300;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+
+h1, h2, h3 { font-family: var(--ff-display); font-weight: 400; margin: 0; }
+h1 { font-size: clamp(2.4rem, 6vw, 4.6rem); line-height: 1.06; letter-spacing: .5px; }
+h2 { font-size: clamp(1.9rem, 4.2vw, 3.1rem); line-height: 1.12; }
+h3 { font-size: 1.4rem; }
+em { font-style: italic; color: var(--gold-lite); }
+html[lang="ar"] h1, html[lang="ar"] h2 { line-height: 1.4; }
+
+.eyebrow {
+  font-family: var(--ff-body);
+  font-size: .72rem; letter-spacing: .3em; text-transform: uppercase;
+  color: var(--gold); margin: 0 0 1.3rem;
+}
+.eyebrow::before {
+  content: ""; display: inline-block;
+  width: 26px; height: 1px; background: var(--gold);
+  vertical-align: middle; margin-inline-end: .9em; opacity: .7;
+}
+html[lang="ar"] .eyebrow { letter-spacing: 0; text-transform: none; font-size: .95rem; }
+
+/* ============================================================
+   Header
+   ============================================================ */
+.site-header {
+  position: sticky; top: 0; z-index: 50;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: .9rem var(--pad);
+  background: rgba(23, 16, 15, .8);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line-soft);
+}
+.brand { display: flex; flex-direction: column; line-height: 1; }
+.brand__ar { font-family: var(--ff-ar); color: var(--gold-lite); font-size: 1.5rem; }
+.brand__lat {
+  font-family: var(--ff-display); letter-spacing: .18em; text-transform: uppercase;
+  font-size: .76rem; color: var(--ivory); margin-top: .35rem;
+}
+.nav { display: flex; align-items: center; gap: clamp(.9rem, 2.4vw, 2rem); }
+.nav a { font-size: .82rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); transition: color .25s; }
+.nav a:hover { color: var(--ivory); }
+html[lang="ar"] .nav a { text-transform: none; letter-spacing: 0; font-size: 1rem; }
+
+.lang {
+  font-family: var(--ff-body);
+  background: transparent; border: 1px solid var(--gold);
+  color: var(--gold); cursor: pointer;
+  padding: .5rem .9rem; border-radius: 2px;
+  font-size: .78rem; letter-spacing: .08em; transition: background .25s, color .25s;
+}
+.lang:hover { background: var(--gold); color: var(--velvet); }
+/* n'afficher que la langue cible */
+[data-lang-ar] { display: none; }
+html[lang="ar"] [data-lang-fr] { display: none; }
+html[lang="ar"] [data-lang-ar] { display: inline; }
+
+/* ============================================================
+   Boutons
+   ============================================================ */
+.btn {
+  font-family: var(--ff-body);
+  font-size: .8rem; letter-spacing: .12em; text-transform: uppercase;
+  padding: .95rem 1.7rem; border-radius: 2px;
+  transition: transform .25s, background .25s, color .25s, box-shadow .25s;
+  display: inline-block; cursor: pointer; border: 1px solid transparent; text-align: center;
+}
+html[lang="ar"] .btn { text-transform: none; letter-spacing: 0; }
+.btn--gold {
+  background: linear-gradient(180deg, var(--gold-lite), var(--gold));
+  color: var(--velvet); font-weight: 500;
+  box-shadow: 0 8px 26px -12px rgba(201, 160, 78, .7);
+}
+.btn--gold:hover { transform: translateY(-2px); box-shadow: 0 14px 30px -12px rgba(201,160,78,.85); }
+.btn--ghost { border-color: var(--line); color: var(--ivory); }
+.btn--ghost:hover { border-color: var(--gold); color: var(--gold-lite); }
+
+/* ============================================================
+   Hero
+   ============================================================ */
+.hero {
+  display: grid; grid-template-columns: 1fr 1fr;
+  align-items: center; gap: clamp(2rem, 5vw, 5rem);
+  max-width: var(--maxw); margin: 0 auto;
+  padding: clamp(2.5rem, 6vw, 5.5rem) var(--pad);
+}
+.hero__copy { max-width: 38ch; }
+.lede { color: var(--muted); font-size: 1.08rem; margin: 1.5rem 0 2.3rem; }
+.hero__actions { display: flex; flex-wrap: wrap; gap: 1rem; }
+
+.hero__photo { position: relative; margin: 0; }
+.frame, .hero__photo {
+  border: 1px solid var(--line);
+  padding: 10px; background: var(--panel);
+  border-radius: 3px;
+  box-shadow: 0 30px 60px -30px rgba(0,0,0,.8);
+}
+.hero__photo img { width: 100%; aspect-ratio: 3/4; object-fit: cover; border-radius: 2px; }
+
+/* sceau étoilé sur le coin de la photo */
+.hero__seal {
+  position: absolute; inset-inline-end: -26px; bottom: -26px;
+  width: 92px; height: 92px; margin: 0;
+  background: var(--velvet); border: 1px solid var(--gold);
+  border-radius: 50%; display: grid; place-items: center;
+  box-shadow: 0 0 30px rgba(201,160,78,.3);
+}
+.seal { width: 64%; }
+.seal__star path { fill: none; stroke: var(--gold-lite); stroke-width: 2; }
+.seal__dot { fill: var(--gold-lite); }
+
+/* ============================================================
+   Divider sfifa + sceau central
+   ============================================================ */
+.divider {
+  position: relative; margin: 0 var(--pad);
+  display: flex; align-items: center; justify-content: center;
+  padding: 1.4rem 0;
+}
+.divider__sfifa {
+  flex: 1; height: 22px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='22' viewBox='0 0 80 22'%3E%3Cg fill='none' stroke='%23C9A04E' stroke-width='1.4' stroke-linecap='round'%3E%3Cpath d='M0 11 C 20 1, 20 21, 40 11 S 60 1, 80 11' opacity='.9'/%3E%3Cpath d='M0 11 C 20 21, 20 1, 40 11 S 60 21, 80 11' opacity='.45'/%3E%3C/g%3E%3Ccircle cx='40' cy='11' r='1.5' fill='%23E7C97A'/%3E%3C/svg%3E");
+  background-repeat: repeat-x; background-position: center; opacity: .8;
+}
+
+/* ============================================================
+   Produit (caftan / djellaba)
+   ============================================================ */
+.product {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: clamp(2rem, 5vw, 4.5rem); align-items: center;
+  max-width: var(--maxw); margin: 0 auto;
+  padding: clamp(3rem, 7vw, 6rem) var(--pad);
+}
+.product__media { display: flex; flex-direction: column; gap: 1rem; }
+.frame { margin: 0; }
+.frame img {
+  width: 100%; aspect-ratio: 3/4; object-fit: cover; border-radius: 2px;
+  transition: opacity .3s ease;
+}
+.thumbs {
+  display: grid; grid-template-columns: repeat(6, 1fr); gap: .55rem;
+}
+.thumb {
+  padding: 0; border: 1px solid var(--line-soft); background: none; cursor: pointer;
+  border-radius: 2px; overflow: hidden; transition: border-color .25s, transform .25s;
+}
+.thumb img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+.thumb:hover { transform: translateY(-2px); border-color: var(--line); }
+.thumb.is-active { border-color: var(--gold); }
+
+.product__info { max-width: 44ch; }
+.product__desc { color: var(--muted); font-size: 1.05rem; margin: 1.3rem 0; }
+.specs { list-style: none; padding: 0; margin: 0 0 1.6rem; }
+.specs li { padding: .6rem 0; border-top: 1px solid var(--line-soft); color: var(--ivory); font-size: .98rem; }
+.specs li::before { content: "✦"; color: var(--gold); margin-inline-end: .7em; font-size: .8em; }
+.price {
+  font-family: var(--ff-display); color: var(--gold-lite);
+  font-size: 1.3rem; margin: 0 0 1.6rem; letter-spacing: .02em;
+}
+
+/* ============================================================
+   Sur mesure (steps)
+   ============================================================ */
+.process { max-width: var(--maxw); margin: 0 auto; padding: clamp(3.5rem, 8vw, 6rem) var(--pad); }
+.process__head { margin-bottom: clamp(2.2rem, 5vw, 3.5rem); }
+.steps {
+  list-style: none; padding: 0; margin: 0;
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem;
+}
+.step { padding-top: 1.5rem; border-top: 1px solid var(--line); }
+.step__num { font-family: var(--ff-display); font-size: 2.3rem; color: var(--gold); display: block; margin-bottom: .5rem; line-height: 1; }
+.step h3 { font-size: 1.2rem; color: var(--ivory); margin-bottom: .45rem; }
+.step p { color: var(--muted); font-size: .95rem; margin: 0; }
+
+/* ============================================================
+   Contact
+   ============================================================ */
+.contact {
+  max-width: var(--maxw); margin: 0 auto;
+  padding: clamp(3.5rem, 8vw, 6rem) var(--pad) clamp(4.5rem, 9vw, 7rem);
+  display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2.5rem, 6vw, 5rem); align-items: start;
+}
+.contact__text { color: var(--muted); margin: 1.3rem 0 2.2rem; max-width: 42ch; }
+.contact__list { list-style: none; padding: 0; margin: 0; }
+.contact__list li {
+  display: flex; justify-content: space-between; gap: 1rem; align-items: baseline;
+  padding: 1rem 0; border-top: 1px solid var(--line-soft);
+}
+.contact__list li:last-child { border-bottom: 1px solid var(--line-soft); }
+.contact__list span { color: var(--muted); font-size: .76rem; letter-spacing: .12em; text-transform: uppercase; }
+html[lang="ar"] .contact__list span { text-transform: none; letter-spacing: 0; font-size: .95rem; }
+.contact__list a { color: var(--ivory); transition: color .25s; }
+.contact__list a:hover { color: var(--gold-lite); }
+
+.form {
+  background: var(--panel); border: 1px solid var(--line-soft); border-radius: 3px;
+  padding: clamp(1.6rem, 3vw, 2.3rem);
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+}
+.field { display: flex; flex-direction: column; gap: .4rem; }
+.field--wide { grid-column: 1 / -1; }
+.form label { font-size: .74rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+html[lang="ar"] .form label { text-transform: none; letter-spacing: 0; font-size: .95rem; }
+.form input, .form select, .form textarea {
+  font-family: var(--ff-body); font-size: 1rem; color: var(--ivory);
+  background: var(--velvet-2); border: 1px solid var(--line-soft); border-radius: 2px;
+  padding: .8rem .9rem; transition: border-color .25s;
+}
+.form input:focus, .form select:focus, .form textarea:focus { outline: none; border-color: var(--gold); }
+.form textarea { resize: vertical; }
+.form .btn { grid-column: 1 / -1; border: none; }
+
+/* ============================================================
+   Footer
+   ============================================================ */
+.site-footer {
+  text-align: center; padding: clamp(2.8rem, 6vw, 4rem) var(--pad);
+  border-top: 1px solid var(--line-soft); background: var(--velvet-2);
+}
+.site-footer .brand__ar { font-size: 2rem; display: block; margin-bottom: .7rem; }
+.site-footer p { color: var(--muted); margin: .3rem 0; }
+.site-footer__fine { font-size: .82rem; opacity: .7; }
+
+/* ============================================================
+   Reveal + sceau anim
+   ============================================================ */
+.reveal { opacity: 0; transform: translateY(22px); transition: opacity .8s ease, transform .8s ease; }
+.reveal.is-in { opacity: 1; transform: none; }
+.seal__star path { stroke-dasharray: 320; stroke-dashoffset: 320; animation: draw 2s ease .3s forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+
+a:focus-visible, button:focus-visible,
+input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--gold-lite); outline-offset: 3px;
+}
+
+/* ============================================================
+   Responsive
+   ============================================================ */
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; }
+  .hero__photo { order: -1; max-width: 420px; }
+  .product, .product--alt { grid-template-columns: 1fr; }
+  /* en pile, l'image passe toujours au-dessus du texte */
+  .product--alt .product__media { order: -1; }
+  .steps { grid-template-columns: 1fr 1fr; }
+  .contact { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .nav a:not(.lang) { display: none; }
+  .steps { grid-template-columns: 1fr; }
+  .form { grid-template-columns: 1fr; }
+  .hero__seal { width: 70px; height: 70px; inset-inline-end: -14px; bottom: -14px; }
+}
+
+/* ============================================================
+   Mouvement réduit
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { animation: none !important; transition: none !important; }
+  .reveal { opacity: 1; transform: none; }
+  .seal__star path { stroke-dashoffset: 0; }
+}

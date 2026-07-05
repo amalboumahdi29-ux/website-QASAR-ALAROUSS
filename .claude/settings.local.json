@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(curl -s \"https://api.github.com/repos/anthropics/skills/git/trees/main?recursive=1\")",
+      "Bash(npx --version)",
+      "Bash(py --version)",
+      "PowerShell($r=@{}; foreach\\($c in 'node','npx','py','python','python3'\\){ $p=\\(Get-Command $c -ErrorAction SilentlyContinue\\); if\\($p\\){ \"$c -> $\\($p.Source\\)\" } })",
+      "Bash(curl -s \"https://raw.githubusercontent.com/nextlevelbuilder/ui-ux-pro-max-skill/HEAD/.claude/skills/ui-ux-pro-max/SKILL.md\")",
+      "Bash(curl -s \"https://api.github.com/repos/nextlevelbuilder/ui-ux-pro-max-skill/git/trees/HEAD?recursive=1\")"
+    ]
+  }
+}

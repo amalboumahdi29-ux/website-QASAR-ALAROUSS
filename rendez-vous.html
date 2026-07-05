@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fr" class="no-js">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Prendre rendez-vous — Qasar AlAROUSS</title>
+  <meta name="description" content="Réservez un rendez-vous Qasar AlAROUSS : essayage en atelier, consultation en visio pour la diaspora, ou création sur-mesure." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@300;400;500;600&family=Amiri:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Qasar AlAROUSS">
+      <span class="brand__ar" lang="ar" dir="rtl">قصر العروس</span>
+      <span class="brand__lat">Qasar AlAROUSS</span>
+    </a>
+    <button class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav class="nav" aria-label="Navigation principale"></nav>
+  </header>
+
+  <section class="page-banner">
+    <div class="wrap">
+      <p class="eyebrow" style="justify-content:center" data-fr="Rendez-vous" data-ar="حجز موعد">Rendez-vous</p>
+      <h1 data-fr="Un moment rien que pour vous" data-ar="لحظة لكِ وحدكِ">Un moment rien que pour vous</h1>
+      <p data-fr="Essayage privé à l'atelier, consultation en visio où que vous soyez, ou lancement d'une création sur-mesure. Choisissez, nous nous occupons du reste."
+         data-ar="قياس خاص في الورشة، استشارة بالفيديو أينما كنتِ، أو بدء تصميم على المقاس. اختاري، ونتكفّل بالباقي.">Essayage privé à l'atelier, consultation en visio où que vous soyez, ou lancement d'une création sur-mesure. Choisissez, nous nous occupons du reste.</p>
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <div class="contact-grid">
+      <div class="reveal">
+        <p class="eyebrow" data-fr="Comment ça se passe" data-ar="كيف يتمّ ذلك">Comment ça se passe</p>
+        <h2 data-fr="Trois façons de nous rencontrer" data-ar="ثلاث طرق للقائنا">Trois façons de nous rencontrer</h2>
+        <ul class="measure-list" style="margin-top:1.8rem">
+          <li><span class="num">1</span><div><strong data-fr="À l'atelier" data-ar="في الورشة">À l'atelier</strong><br><span class="muted" data-fr="Essayage privé, choix des tissus en main, prise de mesures précise." data-ar="قياس خاص، اختيار الأقمشة باليد، وأخذ المقاسات بدقّة.">Essayage privé, choix des tissus en main, prise de mesures précise.</span></div></li>
+          <li><span class="num">2</span><div><strong data-fr="En visio" data-ar="بالفيديو">En visio</strong><br><span class="muted" data-fr="Pour la diaspora : conseil, choix du modèle et guide de mesures à distance." data-ar="للمغاربة في المهجر: استشارة، اختيار الموديل، ودليل القياس عن بُعد.">Pour la diaspora : conseil, choix du modèle et guide de mesures à distance.</span></div></li>
+          <li><span class="num">3</span><div><strong data-fr="Création sur-mesure" data-ar="تصميم على المقاس">Création sur-mesure</strong><br><span class="muted" data-fr="On dessine ensemble la pièce de vos rêves, de A à Z." data-ar="نرسم معًا قطعة أحلامكِ، من الألف إلى الياء.">On dessine ensemble la pièce de vos rêves, de A à Z.</span></div></li>
+        </ul>
+        <p class="muted" style="margin-top:1.6rem" data-fr="Confirmation rapide par WhatsApp. Atelier au Maroc, sur rendez-vous uniquement."
+           data-ar="تأكيد سريع عبر واتساب. الورشة في المغرب، بموعد مسبق فقط.">Confirmation rapide par WhatsApp. Atelier au Maroc, sur rendez-vous uniquement.</p>
+      </div>
+
+      <form class="form reveal" id="rdvForm" novalidate>
+        <div class="field">
+          <label for="name" data-fr="Nom" data-ar="الاسم">Nom</label>
+          <input id="name" name="name" type="text" autocomplete="name" required />
+        </div>
+        <div class="field">
+          <label for="phone" data-fr="Téléphone" data-ar="الهاتف">Téléphone</label>
+          <input id="phone" name="phone" type="tel" autocomplete="tel" dir="ltr" />
+        </div>
+        <div class="field">
+          <label for="city" data-fr="Ville / pays" data-ar="المدينة / البلد">Ville / pays</label>
+          <input id="city" name="city" type="text" autocomplete="address-level2" />
+        </div>
+        <div class="field">
+          <label for="type" data-fr="Type de rendez-vous" data-ar="نوع الموعد">Type de rendez-vous</label>
+          <select id="type" name="type">
+            <option data-fr="Essayage à l'atelier" data-ar="قياس في الورشة">Essayage à l'atelier</option>
+            <option data-fr="Consultation en visio" data-ar="استشارة بالفيديو">Consultation en visio</option>
+            <option data-fr="Création sur-mesure" data-ar="تصميم على المقاس">Création sur-mesure</option>
+          </select>
+        </div>
+        <div class="field field--wide">
+          <label for="date" data-fr="Date souhaitée" data-ar="التاريخ المفضّل">Date souhaitée</label>
+          <input id="date" name="date" type="date" />
+        </div>
+        <div class="field field--wide">
+          <label for="msg" data-fr="Votre projet" data-ar="مشروعكِ">Votre projet</label>
+          <textarea id="msg" name="msg" rows="4"
+            data-fr-ph="L'occasion, vos couleurs, votre budget…" data-ar-ph="المناسبة، ألوانكِ، ميزانيتكِ…"
+            placeholder="L'occasion, vos couleurs, votre budget…"></textarea>
+        </div>
+        <button class="btn btn--gold" type="submit" data-fr="Confirmer sur WhatsApp" data-ar="تأكيد عبر واتساب">Confirmer sur WhatsApp</button>
+      </form>
+    </div>
+  </section>
+
+  <footer class="site-footer"></footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/site.js"></script>
+</body>
+</html>
